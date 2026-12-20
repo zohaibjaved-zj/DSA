@@ -1,9 +1,6 @@
 name: Build Android APK
 
-on:
-  push:
-    branches: [main, master]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   test:
@@ -13,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run DSA core tests (includes cross-check against a trusted library)
+      - name: Run DSA core tests
         run: |
           pip install cryptography
           python tests/run_tests.py
